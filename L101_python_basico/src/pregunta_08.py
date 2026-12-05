@@ -1,12 +1,10 @@
+from collections import defaultdict
+
+from ._utils import rows
+
+
 def pregunta_08():
-    """
-    Repita la pregunta 7, pero ahora cada lista de letras debe contener cada
-    letra una sola vez y estar ordenada alfabéticamente. Retorne una lista de
-    tuplas `(valor, letras)` ordenada por el valor.
-
-    Ejemplo del formato de la respuesta:
-
-        [(0, ["C"]), (1, ["B", "E"]), (2, ["A", "E"]), ...]
-    """
-
-    raise NotImplementedError
+    groups = defaultdict(set)
+    for row in rows():
+        groups[int(row[1])].add(row[0])
+    return [(value, sorted(letters)) for value, letters in sorted(groups.items())]

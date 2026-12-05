@@ -1,12 +1,10 @@
+from collections import defaultdict
+
+from ._utils import rows
+
+
 def pregunta_03():
-    """
-    Sume los valores de la segunda columna (`value`) para cada letra de la
-    primera columna (`letter`). Retorne una lista de tuplas `(letra, suma)`
-    ordenada alfabéticamente por la letra.
-
-    Ejemplo del formato de la respuesta:
-
-        [("A", 53), ("B", 36), ("C", 27), ...]
-    """
-
-    raise NotImplementedError
+    totals = defaultdict(int)
+    for row in rows():
+        totals[row[0]] += int(row[1])
+    return sorted(totals.items())
